@@ -15,7 +15,7 @@ import java.util.ArrayList;
 
 public class MainActivity extends AppCompatActivity {
     protected static ArrayList<Integer> lista;
-    private Button Button1, Button2;
+    private Button button1, button2, buttonNastepny;
     private int ktorezdjecie = 0;
     private ImageView imageView;
 
@@ -31,23 +31,20 @@ public class MainActivity extends AppCompatActivity {
 
         });
         imageView = findViewById(R.id.imageView1);
-        Button1 = findViewById(R.id.button1);
-        Button2 = findViewById(R.id.button2);
-
-        Button1.setOnClickListener(
+        buttonNastepny = findViewById(R.id.buttonNastepny);
+        button1 = findViewById(R.id.button1);
+        button2 = findViewById(R.id.button2);
+        lista();
+        pokazZdjecie(ktorezdjecie);
+        buttonNastepny.setOnClickListener(
                 new View.OnClickListener() {
                     @Override
                     public void onClick(View view) {
-                        ktorezdjecie--;
-                    }
-                }
-        );
-
-        Button2.setOnClickListener(
-                new View.OnClickListener() {
-                    @Override
-                    public void onClick(View view) {
-                       ktorezdjecie++;
+                        ktorezdjecie++;
+                        if (ktorezdjecie >= lista.size()) {
+                            ktorezdjecie = 0;
+                        }
+                        pokazZdjecie(ktorezdjecie);
                     }
                 }
         );
@@ -57,7 +54,14 @@ public class MainActivity extends AppCompatActivity {
 
 
     }
+    private void pokazZdjecie (int ktore){
+        imageView.setImageResource(lista.get(ktore));
+    }
     private void lista(){
         lista = new ArrayList<>();
+            lista.add(R.drawable.z1);
+            lista.add(R.drawable.z2);
+            lista.add(R.drawable.z3);
+            lista.add(R.drawable.z4);
     }
 }
