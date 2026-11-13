@@ -1,5 +1,6 @@
 package com.example.a1311;
 
+import android.graphics.Color;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.Button;
@@ -7,6 +8,7 @@ import android.widget.ImageView;
 
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.constraintlayout.widget.ConstraintLayout;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
@@ -34,6 +36,7 @@ public class MainActivity extends AppCompatActivity {
         buttonNastepny = findViewById(R.id.buttonNastepny);
         button1 = findViewById(R.id.button1);
         button2 = findViewById(R.id.button2);
+        View widok = findViewById(R.id.main);
         lista();
         pokazZdjecie(ktorezdjecie);
         buttonNastepny.setOnClickListener(
@@ -41,10 +44,27 @@ public class MainActivity extends AppCompatActivity {
                     @Override
                     public void onClick(View view) {
                         ktorezdjecie++;
-                        if (ktorezdjecie >= lista.size()) {
+                        if (ktorezdjecie >= lista.size()){
                             ktorezdjecie = 0;
                         }
                         pokazZdjecie(ktorezdjecie);
+                    }
+                }
+        );
+
+        button1.setOnClickListener(
+                new View.OnClickListener() {
+                    @Override
+                    public void onClick(View view) {
+                        widok.setBackgroundColor(Color.YELLOW);
+                    }
+                }
+        );
+        button2.setOnClickListener(
+                new View.OnClickListener() {
+                    @Override
+                    public void onClick(View view) {
+                        widok.setBackgroundColor(Color.BLACK);
                     }
                 }
         );
@@ -58,7 +78,7 @@ public class MainActivity extends AppCompatActivity {
         imageView.setImageResource(lista.get(ktore));
     }
     private void lista(){
-        lista = new ArrayList<>();
+            lista = new ArrayList<>();
             lista.add(R.drawable.z1);
             lista.add(R.drawable.z2);
             lista.add(R.drawable.z3);
